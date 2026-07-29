@@ -1,32 +1,8 @@
-//
-//  Grocery_Master_PhoenixApp.swift
-//  Grocery Master Phoenix
-//
-//  Created by Jorge Albarracin on 28/7/2026.
-//
-
 import SwiftUI
-import SwiftData
 
 @main
 struct Grocery_Master_PhoenixApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
     var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .modelContainer(sharedModelContainer)
+        WindowGroup { PhoenixAppRoot() }
     }
 }
